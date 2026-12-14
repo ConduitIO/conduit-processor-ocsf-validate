@@ -1,0 +1,324 @@
+# 2026/12/14 13:29:12.068791 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw class: 3001
+# 2026/12/14 13:29:12.068801 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.activity_id: "0"
+# 2026/12/14 13:29:12.068803 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.activity_name?: 0
+# 2026/12/14 13:29:12.068807 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.activity_name: "0"
+# 2026/12/14 13:29:12.068807 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.category_name?: 1
+# 2026/12/14 13:29:12.068808 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.category_uid: "0"
+# 2026/12/14 13:29:12.068808 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.class_name?: 1
+# 2026/12/14 13:29:12.068809 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.class_uid: "0"
+# 2026/12/14 13:29:12.068809 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.count?: 1
+# 2026/12/14 13:29:12.068810 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.duration?: 1
+# 2026/12/14 13:29:12.068810 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.end_time?: 0
+# 2026/12/14 13:29:12.068811 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.message?: 0
+# 2026/12/14 13:29:12.068811 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.message: "0"
+# 2026/12/14 13:29:12.068813 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.correlation_uid?: 1
+# 2026/12/14 13:29:12.068814 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.debug?: 1
+# 2026/12/14 13:29:12.068814 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.event_code?: 1
+# 2026/12/14 13:29:12.068815 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.is_truncated?: 0
+# 2026/12/14 13:29:12.068815 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.labels?: 1
+# 2026/12/14 13:29:12.068819 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_facility?: 0
+# 2026/12/14 13:29:12.068819 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_facility: "0"
+# 2026/12/14 13:29:12.068820 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_facility_id?: 0
+# 2026/12/14 13:29:12.068822 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_facility_id: "0"
+# 2026/12/14 13:29:12.068822 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_format?: 0
+# 2026/12/14 13:29:12.068823 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_format: "0"
+# 2026/12/14 13:29:12.068823 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_level?: 1
+# 2026/12/14 13:29:12.068823 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_name?: 1
+# 2026/12/14 13:29:12.068824 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_provider?: 1
+# 2026/12/14 13:29:12.068824 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_source?: 1
+# 2026/12/14 13:29:12.068824 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.log_version?: 1
+# 2026/12/14 13:29:12.068824 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.logged_time?: 0
+# 2026/12/14 13:29:12.068825 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.modified_time?: 0
+# 2026/12/14 13:29:12.068825 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.original_event_uid?: 1
+# 2026/12/14 13:29:12.068826 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.original_time?: 1
+# 2026/12/14 13:29:12.068826 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.processed_time?: 0
+# 2026/12/14 13:29:12.068828 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.profiles?: 1
+# 2026/12/14 13:29:12.068828 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.received_time?: 0
+# 2026/12/14 13:29:12.068829 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.sequence?: 1
+# 2026/12/14 13:29:12.068830 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.source?: 1
+# 2026/12/14 13:29:12.068830 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.tenant_uid?: 1
+# 2026/12/14 13:29:12.068830 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.transmit_time?: 0
+# 2026/12/14 13:29:12.068831 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.type?: 1
+# 2026/12/14 13:29:12.068831 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.uid?: 1
+# 2026/12/14 13:29:12.068832 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.untruncated_size?: 1
+# 2026/12/14 13:29:12.068832 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.metadata.version: "0"
+# 2026/12/14 13:29:12.068833 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.raw_data?: 1
+# 2026/12/14 13:29:12.068833 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.raw_data_size?: 1
+# 2026/12/14 13:29:12.068833 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.severity?: 1
+# 2026/12/14 13:29:12.068834 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.severity_id: "0"
+# 2026/12/14 13:29:12.068834 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.start_time?: 0
+# 2026/12/14 13:29:12.068835 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.status?: 1
+# 2026/12/14 13:29:12.068835 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.status_code?: 1
+# 2026/12/14 13:29:12.068836 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.status_detail?: 1
+# 2026/12/14 13:29:12.068836 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.status_id?: 0
+# 2026/12/14 13:29:12.068837 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.status_id: "0"
+# 2026/12/14 13:29:12.068839 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.timezone_offset?: 1
+# 2026/12/14 13:29:12.068839 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.type_name?: 0
+# 2026/12/14 13:29:12.068839 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.type_name: "0"
+# 2026/12/14 13:29:12.068840 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.type_uid: 0
+# 2026/12/14 13:29:12.068842 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.credential_uid?: 0
+# 2026/12/14 13:29:12.068842 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.credential_uid: "0"
+# 2026/12/14 13:29:12.068842 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.display_name?: 1
+# 2026/12/14 13:29:12.068843 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.domain?: 1
+# 2026/12/14 13:29:12.068843 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.email_addr?: 0
+# 2026/12/14 13:29:12.068843 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.forward_addr?: 0
+# 2026/12/14 13:29:12.068844 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.full_name?: 1
+# 2026/12/14 13:29:12.068844 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.has_mfa?: 0
+# 2026/12/14 13:29:12.068844 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.name?: 1
+# 2026/12/14 13:29:12.068845 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.phone_number?: 1
+# 2026/12/14 13:29:12.068845 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.risk_level?: 1
+# 2026/12/14 13:29:12.068847 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.risk_level_id?: 0
+# 2026/12/14 13:29:12.068848 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.risk_level_id: "0"
+# 2026/12/14 13:29:12.068848 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.risk_score?: 1
+# 2026/12/14 13:29:12.068849 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.type?: 1
+# 2026/12/14 13:29:12.068849 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.type_id?: 0
+# 2026/12/14 13:29:12.068849 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.type_id: "0"
+# 2026/12/14 13:29:12.068850 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.uid?: 1
+# 2026/12/14 13:29:12.068850 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.uid_alt?: 1
+# 2026/12/14 13:29:12.068850 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.uid_numeric?: 0
+# 2026/12/14 13:29:12.068851 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] [rapid] draw e.user.uid_numeric: 0
+# 2026/12/14 13:29:12.068872 [TestValidate_PropertyGeneratedPassesMutatedFails/1.10.0] generated event of class 3001 is invalid: [ocsf.validate.enum_value_unknown@category_uid ocsf.validate.enum_value_unknown@class_uid]
+# 
+v0.4.8#4867799312359147124
+0xc05c654ab866b
+0x15
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0
+0x1
+0x0
+0x0
+0x1
+0x0
+0x0
+0x0
+0x0
+0x0
+0x0

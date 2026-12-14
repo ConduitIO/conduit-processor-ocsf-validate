@@ -1,4 +1,4 @@
-module github.com/conduitio/conduit-processor-processorname/tools
+module github.com/conduitio/conduit-processor-ocsf-validate/tools
 
 go 1.26.9
 

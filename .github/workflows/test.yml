@@ -17,4 +17,10 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Test
-        run: make test GOTEST_FLAGS="-v -count=1"
+        run: make test GOTEST_FLAGS="-count=1"
+
+      - name: Build the WASM processor
+        run: make build
+
+      - name: Fuzz the decoder and validator (30 s each)
+        run: make fuzz

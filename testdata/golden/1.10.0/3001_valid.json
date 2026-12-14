@@ -1,0 +1,28 @@
+{
+ "activity_id": 3,
+ "actor": {
+  "user": {
+   "name": "admin",
+   "uid": "00u9"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3001,
+ "metadata": {
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS",
+   "version": "1.09"
+  },
+  "uid": "6d3a3c2e-6f6e-4b0f-9d4a-2a8b8f5c1e11",
+  "version": "1.10.0"
+ },
+ "severity_id": 2,
+ "status_id": 1,
+ "time": 1734134400000,
+ "type_uid": 300103,
+ "user": {
+  "name": "carol",
+  "uid": "00u2"
+ }
+}
