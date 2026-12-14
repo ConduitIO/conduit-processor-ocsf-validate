@@ -40,8 +40,6 @@ const (
 	CodeTooDeep               = "ocsf.validate.too_deep"
 )
 
-const typeInteger = "integer_t"
-
 // MaxDepth is how deep objects and arrays may nest in an event. Deeper input
 // is refused rather than walked (a crafted event must not exhaust the stack).
 const MaxDepth = 64
@@ -109,18 +107,18 @@ func (v *validator) addf(code, path, format string, args ...any) {
 func (v *validator) full() bool { return len(v.out) >= v.max }
 
 func (v *validator) event(e map[string]any) {
-	uid, ok := intValue(e["class_uid"])
+	uid, ok := intValue(e[AttrClassUID])
 	if !ok {
-		if _, present := e["class_uid"]; present {
-			v.addf(CodeType, "class_uid", "must be an integer")
+		if _, present := e[AttrClassUID]; present {
+			v.addf(CodeType, AttrClassUID, "must be an integer")
 		} else {
-			v.addf(CodeRequired, "class_uid", "required attribute missing")
+			v.addf(CodeRequired, AttrClassUID, "required attribute missing")
 		}
 		return
 	}
 	c, ok := v.s.Class(int(uid))
 	if !ok {
-		v.addf(CodeClassUnknown, "class_uid", "%d is not a class of OCSF %s", uid, v.s.Version)
+		v.addf(CodeClassUnknown, AttrClassUID, "%d is not a class of OCSF %s", uid, v.s.Version)
 		return
 	}
 	v.profiles = map[string]bool{}
@@ -136,12 +134,12 @@ func (v *validator) event(e map[string]any) {
 			}
 		}
 	}
-	if cat, ok := intValue(e["category_uid"]); ok && cat != int64(c.CategoryUID) {
-		v.addf(CodeClassificationInvalid, "category_uid", "is %d, class %d (%s) is in category %d", cat, c.UID, c.Name, c.CategoryUID)
+	if cat, ok := intValue(e[AttrCategoryUID]); ok && cat != int64(c.CategoryUID) {
+		v.addf(CodeClassificationInvalid, AttrCategoryUID, "is %d, class %d (%s) is in category %d", cat, c.UID, c.Name, c.CategoryUID)
 	}
-	act, okA := intValue(e["activity_id"])
-	if tu, ok := intValue(e["type_uid"]); ok && okA && tu != TypeUID(c.UID, int(act)) {
-		v.addf(CodeClassificationInvalid, "type_uid", "is %d, class_uid*100+activity_id is %d", tu, TypeUID(c.UID, int(act)))
+	act, okA := intValue(e[AttrActivityID])
+	if tu, ok := intValue(e[AttrTypeUID]); ok && okA && tu != TypeUID(c.UID, int(act)) {
+		v.addf(CodeClassificationInvalid, AttrTypeUID, "is %d, class_uid*100+activity_id is %d", tu, TypeUID(c.UID, int(act)))
 	}
 	v.attrs(c.Attributes, e, "", 0)
 }
@@ -241,17 +239,17 @@ func (v *validator) primitive(a *Attribute, val any, path string) {
 	base := v.s.BaseType(a.Type)
 	t := v.s.Types[a.Type]
 	switch base {
-	case "boolean_t":
+	case TypeBoolean:
 		if _, ok := val.(bool); !ok {
 			v.addf(CodeType, path, "must be a boolean (%s)", a.Type)
 		}
-	case typeInteger, "long_t":
+	case TypeInteger, TypeLong:
 		n, ok := intValue(val)
 		if !ok {
 			v.addf(CodeType, path, "must be an integer (%s)", a.Type)
 			return
 		}
-		if base == typeInteger && (n < math.MinInt32 || n > math.MaxInt32) {
+		if base == TypeInteger && (n < math.MinInt32 || n > math.MaxInt32) {
 			v.addf(CodeType, path, "%d does not fit integer_t (32 bit)", n)
 			return
 		}
@@ -260,23 +258,23 @@ func (v *validator) primitive(a *Attribute, val any, path string) {
 		}
 		// class_uid and category_uid are checked once, in event, with
 		// class_unknown and classification_mismatch.
-		if len(a.Enum) > 0 && path != "class_uid" && path != "category_uid" {
+		if len(a.Enum) > 0 && path != AttrClassUID && path != AttrCategoryUID {
 			if _, ok := a.Enum[strconv.FormatInt(n, 10)]; !ok {
 				v.addf(CodeEnum, path, "%d is not a value of this enum (%s)", n, enumKeys(a.Enum))
 			}
 		}
-	case "float_t":
+	case TypeFloat:
 		if _, ok := floatValue(val); !ok {
 			v.addf(CodeType, path, "must be a number (%s)", a.Type)
 		}
-	case "string_t":
+	case TypeString:
 		str, ok := val.(string)
 		if !ok {
 			v.addf(CodeType, path, "must be a string (%s)", a.Type)
 			return
 		}
 		v.stringConstraints(a, str, path)
-	case "json_t":
+	case TypeJSON:
 		// any JSON value
 	default:
 		v.addf(CodeType, path, "unknown primitive type %s", a.Type)

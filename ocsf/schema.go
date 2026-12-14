@@ -45,6 +45,24 @@ const (
 	Optional    = "optional"
 )
 
+// Base primitive types. Every primitive type derives from one of these.
+const (
+	TypeBoolean = "boolean_t"
+	TypeInteger = "integer_t"
+	TypeLong    = "long_t"
+	TypeFloat   = "float_t"
+	TypeString  = "string_t"
+	TypeJSON    = "json_t"
+)
+
+// Classification attributes of every event.
+const (
+	AttrClassUID    = "class_uid"
+	AttrCategoryUID = "category_uid"
+	AttrTypeUID     = "type_uid"
+	AttrActivityID  = "activity_id"
+)
+
 // TypeObject is the data type of an attribute that holds any JSON object
 // (for example unmapped).
 const TypeObject = "object"

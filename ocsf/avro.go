@@ -160,13 +160,13 @@ func (g *avroGen) typeOf(a *Attribute, depth int) any {
 		return map[string]any{avroType: "map", "values": avroString}
 	case a.IsPrimitive():
 		switch g.s.BaseType(a.Type) {
-		case "boolean_t":
+		case TypeBoolean:
 			return "boolean"
-		case typeInteger:
+		case TypeInteger:
 			return "int"
-		case "long_t":
+		case TypeLong:
 			return "long"
-		case "float_t":
+		case TypeFloat:
 			return "double"
 		default: // string_t, json_t
 			return avroString
