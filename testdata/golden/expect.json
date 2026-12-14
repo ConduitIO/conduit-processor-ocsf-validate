@@ -21,6 +21,9 @@
     "ocsf.validate.attribute_unknown at sourceIPAddress: not an attribute of this class or object; put source fields in unmapped",
     "ocsf.validate.constraint_violated at src_endpoint.port: 70000 is outside port_t range [0, 65535]"
   ],
+  "1.10.0/6003_invalid_duplicate_key.json": [
+    "ocsf.validate.payload_invalid at (event): payload repeats a key in one object: \"class_uid\""
+  ],
   "1.10.0/6003_valid.json": null,
   "1.3.0/3001_invalid.json": [
     "ocsf.validate.version_mismatch at metadata.version: is \"1.1.0\", the processor validates OCSF 1.3.0",
@@ -43,6 +46,9 @@
     "ocsf.validate.attribute_required at api.operation: required attribute missing",
     "ocsf.validate.attribute_unknown at sourceIPAddress: not an attribute of this class or object; put source fields in unmapped",
     "ocsf.validate.constraint_violated at src_endpoint.port: 70000 is outside port_t range [0, 65535]"
+  ],
+  "1.3.0/6003_invalid_duplicate_key.json": [
+    "ocsf.validate.payload_invalid at (event): payload repeats a key in one object: \"class_uid\""
   ],
   "1.3.0/6003_valid.json": null
 }

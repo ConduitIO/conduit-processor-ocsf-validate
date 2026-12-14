@@ -15,7 +15,7 @@ version:
 
 | Rule | Code |
 | --- | --- |
-| payload is one JSON object | `ocsf.validate.payload_invalid` |
+| payload is one JSON object, with no key repeated in any object | `ocsf.validate.payload_invalid` |
 | `class_uid` is a class of the version | `ocsf.validate.class_unknown` |
 | `category_uid` is the class's category; `type_uid` is `class_uid*100 + activity_id` | `ocsf.validate.classification_mismatch` |
 | `metadata.version` equals the configured version | `ocsf.validate.version_mismatch` |
@@ -33,6 +33,10 @@ starts with the code of the first violation and lists up to ten as
 `<code> at <path>: <rule>`, for example
 `ocsf.validate.attribute_required at api.operation: required attribute missing`.
 Messages never contain attribute values.
+
+A repeated key (`{"class_uid":"bogus","class_uid":6003}`) is refused:
+Go's JSON decoder keeps the last value and other parsers keep the first, so a
+duplicate would let a value through that the validator never checked.
 
 A valid record passes unchanged. The processor never modifies or drops a
 record.
@@ -89,4 +93,7 @@ rewrites `ocsf/schema_*.json`. CI checks that the committed output matches.
   with the race detector. Golden samples are in `testdata/golden`;
   `go test -run TestGolden -update .` rewrites `expect.json`.
 - `make fuzz`: the payload decoder and the validator, 30 s each.
+- `ocsf/testdata/rapid/**/*.fail` are inputs that once failed the property
+  test. rapid replays them on every run as regression seeds: do not delete
+  them.
 - `make build`: `conduit-processor-ocsf-validate.wasm` (GOOS=wasip1).

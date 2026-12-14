@@ -82,8 +82,8 @@ func TestGolden(t *testing.T) {
 	}
 	got := map[string][]string{}
 	files, _ := filepath.Glob(filepath.Join("testdata", "golden", "*", "*.json"))
-	if len(files) != 12 {
-		t.Fatalf("want 12 golden samples, found %d", len(files))
+	if len(files) != 14 {
+		t.Fatalf("want 14 golden samples, found %d", len(files))
 	}
 	for _, f := range files {
 		version := filepath.Base(filepath.Dir(f))
@@ -200,6 +200,46 @@ func TestProcess_PayloadInvalid(t *testing.T) {
 	}
 }
 
+// TestProcess_DuplicateKeys: a key repeated in one object, at any depth, is
+// refused; encoding/json would keep the last value and another parser the
+// first, which the validator never saw.
+func TestProcess_DuplicateKeys(t *testing.T) {
+	p := newProc(t, "1.10.0")
+	valid, err := os.ReadFile("testdata/golden/1.10.0/6003_valid.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	inject := func(old, repl string) string {
+		s := string(valid)
+		if !strings.Contains(s, old) {
+			t.Fatalf("sample lacks %s", old)
+		}
+		return strings.Replace(s, old, repl, 1)
+	}
+	for _, in := range []string{
+		inject(`"class_uid": 6003`, `"class_uid": "bogus", "class_uid": 6003`),
+		inject(`"operation": "GetObject"`, `"operation": "GetObject", "operation": "DeleteBucket"`),
+		`{"a":[{"k":1,"k":2}]}`,
+		`{"a":{"b":{"c":{}}},"a":1}`,
+	} {
+		out := p.Process(context.Background(), []opencdc.Record{rec(opencdc.RawData(in))})
+		er, ok := out[0].(sdk.ErrorRecord)
+		if !ok || !strings.HasPrefix(er.Error.Error(), CodePayloadInvalid) || !strings.Contains(er.Error.Error(), "repeats a key") {
+			t.Errorf("%.60q: %v", in, out[0])
+		}
+	}
+	// the same key in different objects, and in sibling array elements, is fine
+	ok := `{"a":{"k":1},"b":{"k":1},"c":[{"k":1},{"k":2}]}`
+	if err := checkDuplicateKeys([]byte(ok)); err != nil {
+		t.Fatal(err)
+	}
+	if out := p.Process(context.Background(), []opencdc.Record{rec(opencdc.RawData(valid))}); out[0] == nil {
+		t.Fatal("no result")
+	} else if _, isRec := out[0].(sdk.SingleRecord); !isRec {
+		t.Fatalf("valid sample: %v", out[0])
+	}
+}
+
 func FuzzDecode(f *testing.F) {
 	for _, p := range []string{"testdata/golden/1.10.0/6003_valid.json", "testdata/golden/1.3.0/3001_invalid.json"} {
 		b, err := os.ReadFile(p)
@@ -209,6 +249,8 @@ func FuzzDecode(f *testing.F) {
 		f.Add(b)
 	}
 	f.Add([]byte(`{"a":1} x`))
+	f.Add([]byte(`{"class_uid":"bogus","class_uid":6003}`))
+	f.Add([]byte(`{"a":[{"k":1},{"k":2,"k":3}]}`))
 	f.Add([]byte(`[{"class_uid":6003}]`))
 	p := &Processor{}
 	if err := p.Configure(context.Background(), config.Config{"version": "1.10.0"}); err != nil {

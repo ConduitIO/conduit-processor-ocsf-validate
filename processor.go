@@ -150,19 +150,27 @@ func (p *Processor) validate(r opencdc.Record) error {
 }
 
 var (
-	errNotObject   = errors.New("payload must be one JSON object")
-	errEmpty       = errors.New("payload.after is empty")
-	errUnsupported = errors.New("unsupported payload type")
+	errNotObject    = errors.New("payload must be one JSON object")
+	errEmpty        = errors.New("payload.after is empty")
+	errUnsupported  = errors.New("unsupported payload type")
+	errDuplicateKey = errors.New("payload repeats a key in one object")
 )
 
 // Decode turns a record payload into the event Validate takes: a JSON object,
-// numbers as json.Number. Raw data must be exactly one JSON object; structured
-// data is round-tripped through JSON so that nested values have JSON types.
-// It never modifies the payload.
+// numbers as json.Number. Raw data must be exactly one JSON object with no key
+// repeated in any object; structured data is round-tripped through JSON so
+// that nested values have JSON types. It never modifies the payload.
 func Decode(d opencdc.Data) (map[string]any, error) {
 	var b []byte
 	switch v := d.(type) {
 	case opencdc.RawData:
+		// encoding/json keeps the last value of a repeated key, while other
+		// parsers keep the first: a duplicate would let a value through that
+		// was never validated (invariant 6). Refuse it before decoding.
+		// guard: decode-duplicate-key tests=^TestProcess_DuplicateKeys$
+		if err := checkDuplicateKeys(v); err != nil {
+			return nil, err
+		}
 		b = v
 	case opencdc.StructuredData:
 		enc, err := json.Marshal(v)
@@ -188,4 +196,78 @@ func Decode(d opencdc.Data) (map[string]any, error) {
 		return nil, fmt.Errorf("%w: data after the object", errNotObject)
 	}
 	return m, nil
+}
+
+// keyFrame is one open object or array while checkDuplicateKeys walks.
+type keyFrame struct {
+	keys   map[string]struct{} // nil for an array
+	expect bool                // the next string token in this object is a key
+}
+
+// checkDuplicateKeys walks the JSON tokens of b and fails on the first object
+// that names a key twice, at any depth. It is iterative, so deep nesting does
+// not grow the Go stack. Syntax errors are left to the decoder.
+func checkDuplicateKeys(b []byte) error {
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.UseNumber()
+	var stack []keyFrame
+	for {
+		tok, err := dec.Token()
+		if err != nil {
+			return nil //nolint:nilerr // syntax errors and EOF are reported by the decoder in Decode
+		}
+		if d, ok := tok.(json.Delim); ok {
+			stack = openClose(stack, d)
+			if len(stack) == 0 && (d == '}' || d == ']') {
+				return nil
+			}
+			continue
+		}
+		if err := sawScalar(stack, tok); err != nil {
+			return err
+		}
+	}
+}
+
+// openClose pushes or pops a frame. Opening a value inside an object means the
+// next string in that object is a key again.
+func openClose(stack []keyFrame, d json.Delim) []keyFrame {
+	if d == '}' || d == ']' {
+		return stack[:len(stack)-1]
+	}
+	if top := len(stack) - 1; top >= 0 && stack[top].keys != nil {
+		stack[top].expect = true
+	}
+	if d == '{' {
+		return append(stack, keyFrame{keys: map[string]struct{}{}, expect: true})
+	}
+	return append(stack, keyFrame{})
+}
+
+// sawScalar records a key, or marks the end of a scalar value, in the
+// innermost object.
+func sawScalar(stack []keyFrame, tok json.Token) error {
+	top := len(stack) - 1
+	if top < 0 || stack[top].keys == nil {
+		return nil
+	}
+	f := &stack[top]
+	if !f.expect {
+		f.expect = true
+		return nil
+	}
+	k, _ := tok.(string)
+	if _, dup := f.keys[k]; dup {
+		return fmt.Errorf("%w: %q", errDuplicateKey, truncateKey(k))
+	}
+	f.keys[k] = struct{}{}
+	f.expect = false
+	return nil
+}
+
+func truncateKey(k string) string {
+	if len(k) > 64 {
+		return k[:64] + "..."
+	}
+	return k
 }
