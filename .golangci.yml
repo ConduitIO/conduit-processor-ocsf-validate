@@ -105,7 +105,26 @@ linters:
           - gocognit
           - gosec
           - maintidx
+          - errchkjson
+          - thelper
+          - wrapcheck
+          - noctx
+          - forcetypeassert
         path: _test\.go
+      # The schema generator is a build tool run by go generate, not shipped
+      # code: plain errors and long functions are fine there.
+      - linters:
+          - err113
+          - wrapcheck
+          - funlen
+          - gocognit
+          - nestif
+          - noctx
+          - gosec
+          - goprintffuncname
+          - musttag
+          - goconst
+        path: internal/ocsfgen/
       - linters:
           - goconst
         path: (.+)_test\.go

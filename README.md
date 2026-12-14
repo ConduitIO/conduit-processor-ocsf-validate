@@ -1,71 +1,92 @@
-# Conduit Processor Template
+# Conduit Processor ocsf-validate
 
-This is a template project for building [Conduit](https://conduit.io) processors in Go. It makes it possible to
-start working on a Conduit processor in a matter of seconds.
+[Conduit](https://conduit.io) standalone (WASM) processor that validates
+records against the [Open Cybersecurity Schema Framework](https://schema.ocsf.io/)
+(OCSF). It runs after an OCSF mapping pack (`ocsf-<family>`) and before a
+destination such as Amazon Security Lake.
 
-> [!TIP]
-> Are you looking to write a simple processor for your specific use case? In that case you could take the simpler
-> approach - check out the
-> [documentation](https://conduit.io/docs/developing/processors/building#using-sdknewprocesorfunc) how you
-> can write a processor in a single function!
+Design: ConduitIO/conduit#3799, sections 3a, 3b and 2b; decision D4.
 
-## Quick start
+## Behaviour
 
-1. Click [_Use this template_](https://github.com/new?template_name=conduit-processor-template&template_owner=ConduitIO) and clone your new repository.
-2. Initialize the repository using [`setup.sh`](https://github.com/ConduitIO/conduit-processor-template/blob/main/setup.sh) and commit your changes.
-   ```sh
-   ./setup.sh github.com/myusername/conduit-processor-myprocessor
-   git add -A
-   git commit -m "initialize repository"
-   ```
-3. Set up [automatic Dependabot PR merges](#automatically-merging-dependabot-prs).
+Each record's payload (`payload.after`, raw JSON or structured data) must be
+one OCSF event. It is checked against the embedded schema of the configured
+version:
 
-With that, you're all set up and ready to start working on your processor! As a next step, we recommend that you 
-check out the [Conduit Processor SDK](https://github.com/ConduitIO/conduit-processor-sdk).
+| Rule | Code |
+| --- | --- |
+| payload is one JSON object | `ocsf.validate.payload_invalid` |
+| `class_uid` is a class of the version | `ocsf.validate.class_unknown` |
+| `category_uid` is the class's category; `type_uid` is `class_uid*100 + activity_id` | `ocsf.validate.classification_mismatch` |
+| `metadata.version` equals the configured version | `ocsf.validate.version_mismatch` |
+| required attributes are present at every level (a profile's only when `metadata.profiles` names it) | `ocsf.validate.attribute_required` |
+| every attribute is known to its class or object | `ocsf.validate.attribute_unknown` |
+| values have the attribute's type and array-ness | `ocsf.validate.type_mismatch` |
+| values meet the type's regex, `max_len` and range | `ocsf.validate.constraint_violated` |
+| enum attributes hold a listed value | `ocsf.validate.enum_value_unknown` |
+| `unmapped` is an object (its content is not checked) | `ocsf.validate.unmapped_not_object` |
+| objects nest at most 64 levels | `ocsf.validate.too_deep` |
 
-## What's included?
+A record that breaks a rule fails through the processor error path: it goes
+to the DLQ when one is configured, and the pipeline stops otherwise. The error
+starts with the code of the first violation and lists up to ten as
+`<code> at <path>: <rule>`, for example
+`ocsf.validate.attribute_required at api.operation: required attribute missing`.
+Messages never contain attribute values.
 
-* Skeleton code for the processor and its configuration.
-* Example unit tests.
-* A [Makefile](/Makefile) with commonly used targets.
-* A [GitHub workflow](/.github/workflows/test.yml) to build the code and run the tests.
-* A [GitHub workflow](/.github/workflows/lint.yml) to run a pre-configured set of linters.
-* A [GitHub workflow](/.github/workflows/release.yml) which automatically creates a release when a tag is pushed.
-* A [Dependabot setup](/.github/dependabot.yml) which checks your dependencies for available updates and 
-[merges minor version upgrades](/.github/workflows/dependabot-auto-merge-go.yml) automatically.
-* [Issue](/.github/ISSUE_TEMPLATE) and [PR templates](/.github/pull_request_template.md).
-* A [README template](/README_TEMPLATE.md).
+A valid record passes unchanged. The processor never modifies or drops a
+record.
 
-## Automatically merging Dependabot PRs
+Not checked: OCSF `constraints` (`at_least_one`, `just_one`), observables,
+deprecation (a deprecated class such as 3001 in 1.10.0 still validates), and
+extensions.
 
-> [!NOTE]
-> This applies only to public processor repositories, as branch protection rules are not enforced in private repositories.
+## Configuration
 
-The template makes it simple to keep your processor up-to-date using automatic merging of
-[Dependabot](https://github.com/dependabot) PRs. To make use of this setup, you need to adjust
-some repository settings.
+| name | description | required | default |
+| --- | --- | --- | --- |
+| `version` | OCSF version: `1.3.0` (what Amazon Security Lake accepts) or `1.10.0` | yes | |
 
-1. Navigate to Settings -> General and allow auto-merge of PRs.
+```yaml
+processors:
+  - id: validate
+    plugin: standalone:ocsf-validate
+    settings:
+      version: "1.3.0"
+```
 
-   ![Allow auto-merge](https://github.com/user-attachments/assets/c1b6605a-866d-4bb6-b374-32328d83cd2d)
+## The `ocsf` package
 
-2. Navigate to Settings -> Branches and add a branch protection rule.
+`github.com/conduitio/conduit-processor-ocsf-validate/ocsf` is the compiled
+schema, for the mapping packs to import:
 
-   ![Add branch protection rule](https://github.com/user-attachments/assets/dda83e9c-195b-40a0-87bb-7ae7dc8683ca)
+- `ocsf.Load(version)`: classes, objects, attributes (type, array, requirement,
+  profile, enum), primitive types and their constraints.
+- `Schema.Validate(event, opts)`: the rules above, as `[]Violation`.
+- `Schema.AvroSchema(classUID)` and `Schema.SchemaSubject(classUID)`: the
+  record schema of a class for Conduit's schema support (design section 2b),
+  subject `ocsf.v1_3_0.<class name>`. Objects are typed to a depth of
+  `AvroObjectDepth` (4); deeper objects, `json_t` values and `unmapped` values
+  are JSON-encoded strings, so nothing is lost. Typed all the way down, the
+  recursive OCSF object graph exceeds the 100000-schema complexity bound of
+  Conduit's Avro support (10 classes refused at depth 6).
 
-3. Create a rule for branch `main` that requires status checks `build` and `golangci-lint`.
+The schemas are generated by `internal/ocsfgen` from pinned
+[ocsf/ocsf-schema](https://github.com/ocsf/ocsf-schema) tags:
 
-   ![Status checks](https://github.com/user-attachments/assets/bfc69fe8-8c3d-4f2a-a2c5-ae4395d7019f)
+| Version | Tag | Commit |
+| --- | --- | --- |
+| 1.3.0 | `1.3.0` | `c8bde8c4cc7e93bb4a36e873623bbe099da22fb5` |
+| 1.10.0 | `1.10` (the release has no `1.10.0` tag) | `2d209039d9c476ab76e83fb58b6f99374d40a994` |
 
-## Recommended repository settings
+`make generate` clones the tags, refuses to continue if a tag moved, and
+rewrites `ocsf/schema_*.json`. CI checks that the committed output matches.
 
-- Allow squash merging only.
-- Always suggest updating pull request branches.
-- Automatically delete head branches.
-- Branch protection rules on branch `main` (only in public repositories):
-  - Require a pull request before merging.
-  - Require approvals.
-  - Require status checks `build` and `golangci-lint`.
-  - Require branches to be up to date before merging.
-  - Require conversation resolution before merging.
-  - Do not allow bypassing the above settings.
+## Development
+
+- `make install-tools`, `make generate`
+- `make test`: unit, golden, property (`pgregory.net/rapid`) and example tests
+  with the race detector. Golden samples are in `testdata/golden`;
+  `go test -run TestGolden -update .` rewrites `expect.json`.
+- `make fuzz`: the payload decoder and the validator, 30 s each.
+- `make build`: `conduit-processor-ocsf-validate.wasm` (GOOS=wasip1).

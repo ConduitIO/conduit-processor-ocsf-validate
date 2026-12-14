@@ -1,10 +1,11 @@
-module github.com/conduitio/conduit-processor-processorname
+module github.com/conduitio/conduit-processor-ocsf-validate
 
 go 1.26.11
 
 require (
-	github.com/conduitio/conduit-commons v0.12.0
+	github.com/conduitio/conduit-commons v0.14.0
 	github.com/conduitio/conduit-processor-sdk v0.10.2
+	pgregory.net/rapid v1.3.0
 )
 
 require (

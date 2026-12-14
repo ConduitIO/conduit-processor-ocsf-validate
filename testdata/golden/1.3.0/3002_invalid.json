@@ -1,0 +1,32 @@
+{
+ "activity_id": 42,
+ "auth_protocol": "OIDC",
+ "auth_protocol_id": 99,
+ "category_uid": 3,
+ "class_uid": 3002,
+ "is_mfa": "yes",
+ "metadata": {
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS",
+   "version": "1.09"
+  },
+  "uid": "6d3a3c2e-6f6e-4b0f-9d4a-2a8b8f5c1e11",
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "2001:db8::1"
+ },
+ "status_id": 1,
+ "time": 1734134400000,
+ "type_uid": 300242,
+ "unmapped": [
+  "x"
+ ],
+ "user": {
+  "email_addr": "not-an-email",
+  "name": "bob@example.com",
+  "uid": "00u1"
+ }
+}
