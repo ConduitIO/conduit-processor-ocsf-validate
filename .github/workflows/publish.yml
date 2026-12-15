@@ -48,7 +48,7 @@ jobs:
       artifacts: ${{ steps.publish.outputs.artifacts }}
       hashes: ${{ steps.publish.outputs.provenance-subjects }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -107,7 +107,7 @@ jobs:
       id-token: write   # this job's own cosign identity must resolve the same as build's
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Open/update the registry PR (one processors[] entry)
         env:
