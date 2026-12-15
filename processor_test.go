@@ -280,3 +280,22 @@ func FuzzDecode(f *testing.F) {
 		}
 	})
 }
+
+// TestSpecification_VersionStamp is run by scripts/build-sign-processors.sh
+// with EXPECT_VERSION set and the release's -ldflags -X flag: it fails if the
+// flag does not reach the version the specification reports, so a release can
+// never publish a "devel" artifact. Without EXPECT_VERSION it checks the
+// development default.
+func TestSpecification_VersionStamp(t *testing.T) {
+	want := os.Getenv("EXPECT_VERSION")
+	if want == "" {
+		want = "devel"
+	}
+	spec, err := NewProcessor().Specification()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if spec.Version != want {
+		t.Fatalf("specification version %q, want %q", spec.Version, want)
+	}
+}
