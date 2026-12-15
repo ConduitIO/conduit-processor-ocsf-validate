@@ -97,3 +97,15 @@ rewrites `ocsf/schema_*.json`. CI checks that the committed output matches.
   test. rapid replays them on every run as regression seeds: do not delete
   them.
 - `make build`: `conduit-processor-ocsf-validate.wasm` (GOOS=wasip1).
+
+## Releasing
+
+Push a tag `vX.Y.Z` on `main`. `.github/workflows/publish.yml` then:
+
+1. creates the GitHub release;
+2. builds the WASM module with the tag stamped into `Specification().Version` (the build fails if the stamp does not land);
+3. packages it as `conduit-processor-ocsf-validate_X.Y.Z_wasip1_wasm.tar.gz` and signs it with cosign (keyless, as this repository's `publish.yml` at the tag);
+4. adds SLSA provenance;
+5. opens a pull request on ConduitIO/conduit-connector-registry that adds the version to `index/processors/ocsf-validate.json`.
+
+The tag is the only version source: there is no version file to bump. The first release registers the name `ocsf-validate`, and the registry pull request needs a maintainer's naming review.
